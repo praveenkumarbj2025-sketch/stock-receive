@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#124e36"><title>Stock Receive</title><link rel="stylesheet" href="styles.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#124e36"><title>Stock Receive</title><link rel="stylesheet" href="styles.css?v=2"></head>
 <body><header><div class="topbar"><a href="#home" class="brand"><span class="brand-icon" aria-hidden="true">▣</span><span>Stock<span class="brand-accent">Receive</span></span></a><div class="top-actions"><span id="syncBadge" class="sync-badge">Local mode</span><button class="icon-button" id="settingsBtn" aria-label="Cloud settings" title="Cloud settings">⚙</button></div></div></header>
 <main id="main">
 <section id="home">
@@ -18,4 +18,4 @@
 <dialog id="settings"><div class="dialog-head"><div><h2>Cloud settings</h2><p>Connect your own Supabase project.</p></div><button class="icon-button" id="closeSettings" aria-label="Close">×</button></div><div class="dialog-body">
 <p id="cloudState" class="notice">Local mode stores records in this browser only.</p><label class="field">Supabase project URL<input id="cloudUrl" type="url" placeholder="https://your-project.supabase.co" autocomplete="off"></label><label class="field">Publishable / legacy anon key<input id="cloudKey" type="password" placeholder="sb_publishable_…" autocomplete="off"></label><label class="field">Email<input id="cloudEmail" type="email" autocomplete="username"></label><label class="field">Password<input id="cloudPassword" type="password" autocomplete="current-password"></label><p class="muted small">Sign in with your Stock Receive account, or create an account and verify your email. Never enter a secret or service-role key.</p><div id="cloudError" class="error" aria-live="polite"></div><button class="primary full" id="connectBtn">Connect & sign in</button><button class="secondary full" id="signupBtn">Create account</button><button class="secondary full" id="syncBtn" hidden>Sync now</button><button class="secondary full" id="migrateBtn" hidden>Copy local invoices to cloud account</button><button class="secondary full" id="signOutBtn" hidden>Sign out</button></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="app.mjs"></script></body></html>
+<script type="module" src="app.mjs?v=2"></script></body></html>
