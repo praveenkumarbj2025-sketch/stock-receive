@@ -11,7 +11,7 @@ create table if not exists public.stock_invoices (
 );
 alter table public.stock_invoices enable row level security;
 revoke all on public.stock_invoices from anon, authenticated;
-grant select, insert, update on public.stock_invoices to authenticated;
+grant select, insert, update, delete on public.stock_invoices to authenticated;
 drop policy if exists stock_read on public.stock_invoices;
 create policy stock_read on public.stock_invoices for select to authenticated using ((select auth.uid()) = owner_id);
 drop policy if exists stock_insert on public.stock_invoices;
@@ -32,3 +32,6 @@ end;
 $$;
 drop trigger if exists stock_invoice_touch on public.stock_invoices;
 create trigger stock_invoice_touch before update on public.stock_invoices for each row execute function public.stock_invoice_touch();
+
+drop policy if exists stock_delete_trashed on public.stock_invoices;
+create policy stock_delete_trashed on public.stock_invoices for delete to authenticated using ((select auth.uid()) = owner_id and jsonb_typeof(payload->'deletedAt') = 'string' and length(payload->>'deletedAt') > 0);
