@@ -16,7 +16,7 @@ export async function parsePDF(file) {
       const words=items.filter(a=>a.str?.trim()).map(a=>({s:clean(a.str),x:a.transform[4]*scale,y:a.transform[5]*scale}));
       if(!words.length) throw Error('Page '+n+' is scanned or has no readable text. Use a digital Hyperpure invoice.');
       const text=words.map(a=>a.s).join(' ');
-      const ids=[...new Set(text.match(/\bZH[A-Z0-9]+-\d{5,}\b/gi)||[])].map(s=>s.toUpperCase());
+      const ids=[...new Set(text.match(/\bZ(?:H|B)[A-Z0-9]+-\d{5,}\b/gi)||[])].map(s=>s.toUpperCase());
       if(ids.length>1) throw Error('Page '+n+' contains more than one invoice number; split the PDF first.');
       const id=ids[0];
       if(id){

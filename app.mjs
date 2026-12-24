@@ -1,4 +1,4 @@
-import {parsePDF} from './parser.mjs?v=2';
+import {parsePDF} from './parser.mjs?v=3';
 import {DEFAULT_CLOUD} from './cloud-config.mjs';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
